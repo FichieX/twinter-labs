@@ -86,8 +86,8 @@
       '<button type="button" class="tl-c-no" data-tl-no>' + t.decline + '</button>' +
       '<button type="button" class="tl-c-yes" data-tl-yes>' + t.accept + '</button>' +
       '</div>';
-    box.querySelector('[data-tl-yes]').onclick = function () { saveChoice('granted'); loadGA(); hide(); };
-    box.querySelector('[data-tl-no]').onclick = function () { saveChoice('denied'); removeGACookies(); hide(); };
+    box.querySelector('[data-tl-yes]').onclick = function () { saveChoice('granted'); window['ga-disable-' + GA_ID] = false; loadGA(); hide(); };
+    box.querySelector('[data-tl-no]').onclick = function () { saveChoice('denied'); window['ga-disable-' + GA_ID] = true; removeGACookies(); hide(); };
     var more = box.querySelector('[data-tl-more]');
     if (more) more.onclick = function () { document.getElementById('privacy-modal').classList.remove('hidden'); };
   }
