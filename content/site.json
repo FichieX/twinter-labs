@@ -2,5 +2,77 @@
   "appVideo": {
     "src": "content/media/app-video/app-video-qjyryo.mp4",
     "poster": "content/media/app-video/app-video-qjyryo-cover.jpg"
-  }
+  },
+  "team": [
+    {
+      "id": "vx9m20",
+      "name": {
+        "zh": "Pramesti Afasayunianda",
+        "en": "Pramesti Afasayunianda"
+      },
+      "role": {
+        "zh": "共同創辦人",
+        "en": "Co-founder, product and design"
+      },
+      "photo": "images/pramesti.jpg",
+      "photoClass": "object-cover object-top",
+      "school": {
+        "zh": "淡江大學資訊工程學系",
+        "en": "Computer Science, 4th year, Tamkang University"
+      },
+      "bio": {
+        "zh": "負責介面設計和開發，會跟你一起確認手機畫面。",
+        "en": "I design screens and test how people move through them."
+      },
+      "links": [
+        "https://github.com/blaiirytale",
+        "https://www.linkedin.com/in/pramesti-afsa-453567276"
+      ]
+    },
+    {
+      "id": "n32xz0",
+      "name": {
+        "zh": "Kirk Mondesir",
+        "en": "Kirk Mondesir"
+      },
+      "role": {
+        "zh": "共同創辦人",
+        "en": "Co-founder, full-stack developer"
+      },
+      "photo": "images/kirk.jpg",
+      "photoClass": "object-cover object-[50%_22%] scale-[1.65]",
+      "school": {
+        "zh": "淡江大學資訊工程學系",
+        "en": "Computer Science, 2nd year, Tamkang University"
+      },
+      "bio": {
+        "zh": "負責網站、App 和後台串接。",
+        "en": "I build the apps and write the code that keeps them in sync."
+      },
+      "links": [
+        "https://github.com/FichieX",
+        "https://www.linkedin.com/in/kirk-mondesir-606a692b5/"
+      ]
+    },
+    {
+      "id": "nce3eb",
+      "name": {
+        "zh": "李昇峰 Cody",
+        "en": "李昇峰 Cody"
+      },
+      "role": {
+        "zh": "行銷部 · 業務代表",
+        "en": "Marketing · Sales Representative"
+      },
+      "photo": "images/cody.jpg",
+      "photoClass": "object-cover object-top",
+      "school": {
+        "zh": "",
+        "en": "English department"
+      },
+      "links": [
+        "https://www.linkedin.com/in/%E6%98%87%E5%B3%B0-%E6%9D%8E-680204453"
+      ]
+    }
+  ]
 }
