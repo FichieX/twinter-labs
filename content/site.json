@@ -79,6 +79,27 @@
     }
   ],
   "text": {
+    "hero_title": {
+      "zh": "我們幫店家做<span class=\"tl-hero-accent\">網站</span>和 App"
+    },
+    "hero_desc": {
+      "zh": "淡水在地的團隊，製作網站、App 與後台系統，從規劃到上線都由我們直接對接。"
+    },
+    "hero_btn_line": {
+      "zh": "用 LINE 聊聊"
+    },
+    "app_badge": {
+      "zh": "我們的遊戲"
+    },
+    "app_cta": {
+      "zh": "打造我的 App"
+    },
+    "srv_title": {
+      "zh": "我們會做什麼"
+    },
+    "srv_desc": {
+      "zh": "告訴我們您的想法，我們可以幫你們實現。"
+    },
     "port_desc": {
       "zh": "一個台灣展示範例，兩個聖露西亞客戶網站。"
     },
