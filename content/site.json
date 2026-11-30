@@ -7,7 +7,7 @@
     {
       "id": "vx9m20",
       "name": {
-        "zh": "Pramesti Afasayunianda",
+        "zh": "陳麗娟",
         "en": "Pramesti Afasayunianda"
       },
       "role": {
@@ -21,7 +21,7 @@
         "en": "Computer Science, 4th year, Tamkang University"
       },
       "bio": {
-        "zh": "負責介面設計和開發，會跟你一起確認手機畫面。",
+        "zh": "負責介面設計和開發。",
         "en": "I design screens and test how people move through them."
       },
       "links": [
@@ -32,7 +32,7 @@
     {
       "id": "n32xz0",
       "name": {
-        "zh": "Kirk Mondesir",
+        "zh": "孟德世",
         "en": "Kirk Mondesir"
       },
       "role": {
@@ -57,18 +57,21 @@
     {
       "id": "nce3eb",
       "name": {
-        "zh": "李昇峰 Cody",
-        "en": "李昇峰 Cody"
+        "zh": "李昇峰",
+        "en": "ShengFeng Lee"
       },
       "role": {
         "zh": "行銷部 · 業務代表",
         "en": "Marketing · Sales Representative"
       },
-      "photo": "images/cody.jpg",
-      "photoClass": "object-cover object-top",
+      "photo": "content/media/team/nce3eb-5zo01.jpg",
       "school": {
-        "zh": "",
-        "en": "English department"
+        "zh": "淡江大學英文系",
+        "en": "English department, 2nd year, Tamkang University"
+      },
+      "bio": {
+        "zh": "負責行銷、與客戶商討",
+        "en": "I am responsible for the marketing and comunicating with the clients"
       },
       "links": [
         "https://www.linkedin.com/in/%E6%98%87%E5%B3%B0-%E6%9D%8E-680204453"
