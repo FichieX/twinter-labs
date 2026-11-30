@@ -211,7 +211,7 @@
                 <p class="tl-intro" data-i18n="fnd_desc">我們是淡水的小團隊，從討論到交付都由我們跟你對接。</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div id="teamGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Co-Founder 1: Pramesti Afasayunianda -->
                 <div class="bg-card rounded-2xl p-5 sm:p-6 shadow-soft hover:shadow-lift border border-line hover:border-sea transition duration-300 flex flex-col sm:flex-row items-start gap-5">
                     <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-line shrink-0 bg-paper shadow-soft">
@@ -943,6 +943,7 @@
 
             setMode(currentMode);
             renderHomePosts();
+            renderTeam();
             applySiteContent();
             document.querySelectorAll('a[href="quant.html"], a[href="quant.html?lang=en"]').forEach(link => {
                 link.setAttribute('href', lang === 'en' ? 'quant.html?lang=en' : 'quant.html');
@@ -955,6 +956,50 @@
             if (!window.TLSite) return;
             TLSite.applyLinks(siteData, document);
             TLSite.applyImages(siteData, document);
+        }
+        // Team cards saved from admin.html (site.json "team"). Without it the cards stay as written in the HTML.
+        function teamEsc(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function teamPick(field) {
+            if (!field || typeof field !== 'object') return typeof field === 'string' ? field : '';
+            return (currentLang === 'en' ? (field.en || field.zh) : (field.zh || field.en)) || '';
+        }
+        const TEAM_LINKS = [
+            [/linkedin\.com/i, 'fa-brands fa-linkedin', 'LinkedIn'],
+            [/github\.com/i, 'fa-brands fa-github', 'GitHub'],
+            [/instagram\.com/i, 'fa-brands fa-instagram', 'Instagram'],
+            [/facebook\.com|fb\.com/i, 'fa-brands fa-facebook', 'Facebook'],
+            [/(^|\/\/)(www\.)?(x|twitter)\.com/i, 'fa-brands fa-x-twitter', 'X'],
+            [/line\.me/i, 'fa-brands fa-line', 'LINE'],
+            [/^mailto:/i, 'fa-solid fa-envelope', 'Email']
+        ];
+        function teamLinkHTML(url) {
+            if (typeof url !== 'string' || !/^(https?:\/\/|mailto:)\S+$/i.test(url)) return '';
+            const kind = TEAM_LINKS.find(k => k[0].test(url)) || [null, 'fa-solid fa-globe', currentLang === 'en' ? 'Website' : '網站'];
+            const external = /^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : '';
+            return '<a href="' + teamEsc(url) + '"' + external + ' class="text-mint-deep hover:text-mauve-deep flex min-h-[44px] items-center gap-1"><i class="' + kind[1] + '"></i> ' + kind[2] + '</a>';
+        }
+        function renderTeam() {
+            const team = siteData && Array.isArray(siteData.team) ? siteData.team : null;
+            const grid = document.getElementById('teamGrid');
+            if (!team || !team.length || !grid) return;
+            grid.innerHTML = team.map(m => {
+                const name = teamPick(m.name), role = teamPick(m.role), school = teamPick(m.school), bio = teamPick(m.bio);
+                const fit = typeof m.photoClass === 'string' && /^[\w\-\[\]%.: ]*$/.test(m.photoClass) ? m.photoClass : 'object-cover object-top';
+                const photo = typeof m.photo === 'string' && /^(images|content\/media)\/[\w\-.\/]+$/.test(m.photo) ? m.photo : '';
+                const links = (Array.isArray(m.links) ? m.links : []).map(teamLinkHTML).filter(Boolean);
+                return '<div class="bg-card rounded-2xl p-5 sm:p-6 shadow-soft hover:shadow-lift border border-line hover:border-sea transition duration-300 flex flex-col sm:flex-row items-start gap-5">' +
+                    (photo ? '<div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-line shrink-0 bg-paper shadow-soft"><img src="' + teamEsc(photo) + '" alt="' + teamEsc(name) + '" loading="lazy" class="w-full h-full ' + fit + '"></div>' : '') +
+                    '<div class="space-y-2.5 sm:text-left">' +
+                        (role ? '<div class="inline-flex items-center gap-1.5 text-sm text-mint-deep font-bold">' + teamEsc(role) + '</div>' : '') +
+                        '<h3 class="font-display text-xl sm:text-2xl font-bold text-ink">' + teamEsc(name) + '</h3>' +
+                        (school ? '<p class="text-sm text-mint-deep">' + teamEsc(school) + '</p>' : '') +
+                        (bio ? '<p class="text-sm text-muted leading-relaxed">' + teamEsc(bio) + '</p>' : '') +
+                        (links.length ? '<div class="pt-1 flex flex-wrap items-center gap-x-3 text-sm">' + links.join('<span class="text-muted">|</span>') + '</div>' : '') +
+                    '</div>' +
+                '</div>';
+            }).join('');
         }
         // Shows saved text changes for the current language without re-rendering the rest of the page
         function applyTextChanges(keys) {
@@ -1080,6 +1125,7 @@
                 const endpoint = siteData.orders && siteData.orders.endpoint;
                 if (TLSite.orderEndpointOk(endpoint)) document.getElementById('quickRequestForm').action = endpoint;
                 applyTextChanges(TLSite.mergeText(siteData, translations));
+                renderTeam();
                 applySiteContent();
             };
             if (window.TLSite) TLSite.load().then(showSite);

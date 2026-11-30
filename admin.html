@@ -188,6 +188,24 @@
         .navtab .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-left: 7px; vertical-align: middle; }
 
         /* Home page editor */
+        /* Team tab */
+        .team-card { display: grid; grid-template-columns: 132px 1fr; gap: 20px; margin-bottom: 20px; }
+        .team-card.changed { border-color: var(--cyan); }
+        .team-photo { width: 132px; height: 132px; border-radius: 16px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--dim); font-size: 13px; text-align: center; }
+        .team-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+        .team-side { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+        .team-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+        .team-pair label { margin-bottom: 4px; }
+        .team-pair input, .team-links textarea { width: 100%; }
+        .team-links textarea { min-height: 88px; border-radius: 12px; line-height: 1.5; }
+        .team-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+        .team-head h2 { overflow-wrap: anywhere; }
+        .team-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+        .team-card.invalid textarea { border-color: var(--rose); }
+        @media (max-width: 640px) {
+            .team-card { grid-template-columns: 1fr; }
+            .team-pair { grid-template-columns: 1fr; }
+        }
         .home-panel { margin-bottom: 24px; }
         .home-panel > h2 { margin-bottom: 4px; }
         .home-panel > .lead { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
@@ -278,6 +296,7 @@
         <div class="tabsbar-inner">
             <button type="button" class="navtab" data-view="viewList">Posts</button>
             <button type="button" class="navtab" data-view="viewHome">Home page<span class="dot" id="homeTabDot" hidden></span></button>
+            <button type="button" class="navtab" data-view="viewTeam">Team<span class="dot" id="teamTabDot" hidden></span></button>
             <button type="button" class="navtab" data-view="viewRequests">Customer requests</button>
         </div>
     </nav>
@@ -397,6 +416,32 @@
                     </div>
                     <button type="button" class="btn btn-ghost" id="homeDiscardBtn">Discard</button>
                     <button type="button" class="btn btn-primary" id="homeSaveBtn">Save to website</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team -->
+        <section id="viewTeam" hidden>
+            <div class="list-head">
+                <div>
+                    <h1>Team</h1>
+                    <p class="muted small" style="margin:4px 0 0">The people shown in the “Who we are” section. Change photos, names, roles and links, add or remove people, and change the order. Nothing changes on the website until you press Save.</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="teamAddBtn">+ Add a person</button>
+            </div>
+            <div id="teamNotice" class="notice notice-ok" hidden></div>
+            <div id="teamError" class="notice notice-err" hidden></div>
+            <p class="muted" id="teamLoading">Loading the team…</p>
+            <div id="teamList"></div>
+            <input type="file" id="teamPhotoInput" accept="image/jpeg,image/png,image/webp" hidden>
+            <div class="publish-bar" id="teamBar" hidden>
+                <div class="publish-inner">
+                    <div class="publish-status">
+                        <span id="teamStatus">You have unsaved changes.</span>
+                        <div class="progress" id="teamProgress" hidden><i id="teamProgressBar"></i></div>
+                    </div>
+                    <button type="button" class="btn btn-ghost" id="teamDiscardBtn">Discard</button>
+                    <button type="button" class="btn btn-primary" id="teamSaveBtn">Save to website</button>
                 </div>
             </div>
         </section>
@@ -776,7 +821,7 @@ function plain(value) {
 
         /* ---------- Views ---------- */
         function show(view) {
-            ['viewSignIn', 'viewList', 'viewEditor', 'viewHome', 'viewRequests'].forEach(function (id) { $(id).hidden = id !== view; });
+            ['viewSignIn', 'viewList', 'viewEditor', 'viewHome', 'viewTeam', 'viewRequests'].forEach(function (id) { $(id).hidden = id !== view; });
             $('signOutBtn').hidden = view === 'viewSignIn';
             $('tabsBar').hidden = view === 'viewSignIn' || view === 'viewEditor';
             document.querySelectorAll('.navtab').forEach(function (tab) {
@@ -884,6 +929,7 @@ function plain(value) {
                 var view = tab.getAttribute('data-view');
                 if (view === 'viewList') loadList();
                 else if (view === 'viewHome') openHome();
+                else if (view === 'viewTeam') openTeam();
                 else if (view === 'viewRequests') openRequests();
                 else show(view);
             });
@@ -1185,6 +1231,7 @@ function plain(value) {
                 defaults[key] = { zh: zh, en: en };
             }
             doc.querySelectorAll('[data-i18n]').forEach(function (el) {
+                if (el.closest('#teamGrid')) return;   // edited in the Team tab
                 var key = el.getAttribute('data-i18n');
                 var holder = el.closest('section, nav, header, footer');
                 var inline = el.innerHTML.replace(/\s+/g, ' ').trim();
@@ -1194,6 +1241,7 @@ function plain(value) {
             });
             Object.keys(dict.zh).concat(Object.keys(dict.en)).forEach(function (key) {
                 if (typeof dict.zh[key] !== 'string' && typeof dict.en[key] !== 'string') return;
+                if (/^fnd\d+_/.test(key)) return;   // team card texts are edited in the Team tab
                 addKey('other', key, typeof dict.zh[key] === 'string' ? dict.zh[key] : '', typeof dict.en[key] === 'string' ? dict.en[key] : '');
             });
 
@@ -1203,7 +1251,7 @@ function plain(value) {
                 if (linkIndex[href] === undefined) { linkIndex[href] = links.length; links.push({ href: href, label: linkLabel(href), count: 0 }); }
                 links[linkIndex[href]].count++;
             }
-            doc.querySelectorAll('a[href]').forEach(function (a) { addLink(a.getAttribute('href')); });
+            doc.querySelectorAll('a[href]').forEach(function (a) { if (!a.closest('#teamGrid')) addLink(a.getAttribute('href')); });
             ['zh', 'en'].forEach(function (lang) {
                 Object.keys(dict[lang]).forEach(function (key) {
                     var value = dict[lang][key], match, pattern = /href=["']([^"']+)["']/g;
@@ -1215,7 +1263,7 @@ function plain(value) {
             var images = [], imageSeen = {};
             doc.querySelectorAll('img[src]').forEach(function (img) {
                 var src = img.getAttribute('src');
-                if (!src || imageSeen[src]) return;
+                if (!src || imageSeen[src] || img.closest('#teamGrid')) return;
                 imageSeen[src] = true;
                 images.push({ src: src, label: img.getAttribute('alt') || src.split('/').pop() });
             });
@@ -1565,6 +1613,327 @@ function plain(value) {
             }).catch(function (err) {
                 setHomeBusy(false, 'Not saved yet. Your changes are still here — try again.');
                 setNotice('homeError', T.esc(explain(err)));
+                window.scrollTo(0, 0);
+            });
+        });
+
+        /* ---------- Team: the "Who we are" cards (saved as site.json "team") ---------- */
+        var TEAM_DIR = 'content/media/team/';
+        var TEAM_PHOTO_SIDE = 640;
+        var team = null;          // { list: [...members], saved: JSON string }
+        var teamPhotoTarget = null;
+
+        function teamText(zh, en) { return { zh: zh || '', en: en || '' }; }
+        function blankMember() {
+            return { id: randomId(6), photo: '', photoClass: '', name: teamText(), role: teamText(), school: teamText(), bio: teamText(), links: [] };
+        }
+        function plainText(html) {
+            var div = document.createElement('div');
+            div.innerHTML = String(html || '');
+            return div.textContent.replace(/\s+/g, ' ').trim();
+        }
+
+        // First time: build the list from the cards written in index.html (with any text/link/picture changes from the Home tab).
+        function seedTeam(html, saved) {
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var dict = { zh: {}, en: {} };
+            try {
+                var parsed = new Function('return (' + extractObjectLiteral(html, 'const translations') + ');')();
+                dict.zh = (parsed && parsed.zh) || {};
+                dict.en = (parsed && parsed.en) || {};
+            } catch (e) { /* fall back to the HTML text */ }
+            var text = (saved && saved.text) || {}, links = (saved && saved.links) || {}, images = (saved && saved.images) || {};
+            function value(key, langCode, el) {
+                if (!key) return '';
+                if (text[key] && typeof text[key][langCode] === 'string') return plainText(text[key][langCode]);
+                if (typeof dict[langCode][key] === 'string') return plainText(dict[langCode][key]);
+                return langCode === 'zh' && el ? plainText(el.innerHTML) : '';
+            }
+            var grid = doc.getElementById('teamGrid');
+            if (!grid) return [];
+            return Array.prototype.map.call(grid.children, function (card) {
+                var m = blankMember();
+                var img = card.querySelector('img');
+                if (img) {
+                    var src = img.getAttribute('src');
+                    var over = images[src];
+                    m.photo = over && over.src ? over.src : src;
+                    m.photoClass = over && over.src ? 'object-cover object-top' : (img.getAttribute('class') || '').replace(/\bw-full\b|\bh-full\b/g, '').replace(/\s+/g, ' ').trim();
+                }
+                ['role', 'name', 'edu', 'bio'].forEach(function (part) {
+                    var el = card.querySelector('[data-i18n$="_' + part + '"]');
+                    var key = el && el.getAttribute('data-i18n');
+                    var target = part === 'edu' ? 'school' : part;
+                    m[target] = teamText(value(key, 'zh', el), value(key, 'en', null));
+                });
+                card.querySelectorAll('a[href]').forEach(function (a) {
+                    var href = a.getAttribute('href');
+                    m.links.push(validLink(links[href]) ? links[href] : href);
+                });
+                return m;
+            });
+        }
+
+        function teamPayload() {
+            return team.list.map(function (m) {
+                var out = { id: m.id, name: m.name, role: m.role };
+                if (m.photo || m.file) out.photo = m.file ? TEAM_DIR + m.fileName : m.photo;
+                if (m.photoClass && !m.file) out.photoClass = m.photoClass;
+                if (m.school.zh || m.school.en) out.school = m.school;
+                if (m.bio.zh || m.bio.en) out.bio = m.bio;
+                var links = m.links.map(normalizeLink).filter(validLink);
+                if (links.length) out.links = links;
+                return out;
+            });
+        }
+        function teamDirty() { return !!team && JSON.stringify(teamPayload()) !== team.saved; }
+        function refreshTeamBar() {
+            var isDirty = teamDirty();
+            $('teamBar').hidden = !isDirty && !busy;
+            $('teamTabDot').hidden = !isDirty;
+            if (isDirty && !busy) $('teamStatus').textContent = 'You have unsaved changes.';
+        }
+        function setTeamBusy(value, text, fraction) {
+            busy = value;
+            $('teamSaveBtn').disabled = value;
+            $('teamDiscardBtn').disabled = value;
+            $('teamAddBtn').disabled = value;
+            $('teamProgress').hidden = !value;
+            if (typeof fraction === 'number') $('teamProgressBar').style.width = Math.round(fraction * 100) + '%';
+            if (text) $('teamStatus').textContent = text;
+            refreshTeamBar();
+        }
+
+        function openTeam(force) {
+            show('viewTeam');
+            if (team && !force) { renderTeamList(); refreshTeamBar(); return Promise.resolve(); }
+            setNotice('teamError', '');
+            $('teamLoading').hidden = false;
+            $('teamList').innerHTML = '';
+            return Promise.all([readSite(REPO.branch), gh('/contents/index.html?ref=' + encodeURIComponent(REPO.branch), { raw: true })])
+                .then(function (results) {
+                    site = results[0];
+                    var list = Array.isArray(site.team) && site.team.length ? site.team.map(function (saved) {
+                        var m = blankMember();
+                        m.id = saved.id || m.id;
+                        m.photo = saved.photo || '';
+                        m.photoClass = saved.photoClass || '';
+                        ['name', 'role', 'school', 'bio'].forEach(function (part) {
+                            var v = saved[part] || {};
+                            m[part] = typeof v === 'string' ? teamText(v, v) : teamText(v.zh, v.en);
+                        });
+                        m.links = Array.isArray(saved.links) ? saved.links.slice() : [];
+                        return m;
+                    }) : seedTeam(results[1], site);
+                    team = { list: list, saved: null };
+                    team.saved = JSON.stringify(teamPayload());   // seeded list counts as saved until something is changed
+                    $('teamLoading').hidden = true;
+                    renderTeamList();
+                    refreshTeamBar();
+                })
+                .catch(function (err) {
+                    $('teamLoading').hidden = true;
+                    if (sessionExpired(err)) return;
+                    setNotice('teamError', T.esc(explain(err)));
+                });
+        }
+
+        function teamField(index, part, label, placeholderZh, placeholderEn) {
+            var m = team.list[index];
+            return '<div class="team-pair">' +
+                '<div><label>' + label + ' · 中文</label><input type="text" data-part="' + part + '" data-lang="zh" value="' + T.esc(m[part].zh) + '" placeholder="' + T.esc(placeholderZh) + '"></div>' +
+                '<div><label>' + label + ' · English</label><input type="text" data-part="' + part + '" data-lang="en" value="' + T.esc(m[part].en) + '" placeholder="' + T.esc(placeholderEn) + '"></div>' +
+            '</div>';
+        }
+        function renderTeamList() {
+            if (!team) return;
+            var last = team.list.length - 1;
+            $('teamList').innerHTML = team.list.map(function (m, index) {
+                var shown = m.preview || (m.photo ? previewSrc(m.photo) : '');
+                var title = m.name.zh || m.name.en || 'New person';
+                return '<div class="panel team-card" data-index="' + index + '">' +
+                    '<div>' +
+                        '<div class="team-photo">' + (shown ? '<img src="' + T.esc(shown) + '" alt="">' : 'No photo') + '</div>' +
+                        '<div class="team-side">' +
+                            '<button type="button" class="btn btn-sm" data-act="photo">' + (shown ? 'Change photo' : 'Add photo') + '</button>' +
+                            (shown ? '<button type="button" class="link-btn" data-act="nophoto">Remove photo</button>' : '') +
+                        '</div>' +
+                    '</div>' +
+                    '<div>' +
+                        '<div class="team-head"><h2>' + T.esc(title) + '</h2>' +
+                            '<div class="team-tools">' +
+                                '<button type="button" class="btn btn-sm" data-act="up"' + (index === 0 ? ' disabled' : '') + ' aria-label="Move up">↑</button>' +
+                                '<button type="button" class="btn btn-sm" data-act="down"' + (index === last ? ' disabled' : '') + ' aria-label="Move down">↓</button>' +
+                                '<button type="button" class="btn btn-sm btn-danger" data-act="remove">Remove</button>' +
+                            '</div>' +
+                        '</div>' +
+                        teamField(index, 'name', 'Name', '李昇峰 Cody', 'Cody Li') +
+                        teamField(index, 'role', 'Role', '行銷部 · 業務代表', 'Marketing · Sales Representative') +
+                        teamField(index, 'school', 'School (optional)', '淡江大學資訊工程學系', 'Computer Science, Tamkang University') +
+                        teamField(index, 'bio', 'One-line bio (optional)', '負責…', 'I handle…') +
+                        '<div class="team-links"><label>Links · one per line (LinkedIn, GitHub, Instagram, website or email)</label>' +
+                            '<textarea data-part="links" placeholder="https://www.linkedin.com/in/yourname">' + T.esc(m.links.join('\n')) + '</textarea>' +
+                            '<p class="hint">The icon is picked automatically from the address.</p>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }).join('') || '<p class="muted">No one is on the team list. Press “+ Add a person”.</p>';
+        }
+
+        $('teamList').addEventListener('input', function (event) {
+            var field = event.target.closest('[data-part]');
+            if (!field || !team) return;
+            var card = field.closest('.team-card');
+            var m = team.list[Number(card.getAttribute('data-index'))];
+            var part = field.getAttribute('data-part');
+            if (part === 'links') {
+                m.links = field.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+                var bad = m.links.some(function (l) { return !validLink(normalizeLink(l)); });
+                card.classList.toggle('invalid', bad);
+            } else {
+                m[part][field.getAttribute('data-lang')] = field.value;
+                if (part === 'name') card.querySelector('.team-head h2').textContent = m.name.zh || m.name.en || 'New person';
+            }
+            refreshTeamBar();
+        });
+        $('teamList').addEventListener('click', function (event) {
+            var button = event.target.closest('button[data-act]');
+            if (!button || busy || !team) return;
+            var index = Number(button.closest('.team-card').getAttribute('data-index'));
+            var act = button.getAttribute('data-act');
+            var list = team.list;
+            if (act === 'photo') { teamPhotoTarget = list[index]; $('teamPhotoInput').click(); return; }
+            if (act === 'nophoto') { var p = list[index]; p.photo = ''; p.file = null; p.preview = null; p.photoClass = ''; }
+            if (act === 'up' && index > 0) list.splice(index - 1, 0, list.splice(index, 1)[0]);
+            if (act === 'down' && index < list.length - 1) list.splice(index + 1, 0, list.splice(index, 1)[0]);
+            if (act === 'remove') {
+                if (!button.classList.contains('armed')) {
+                    button.classList.add('armed');
+                    button.textContent = 'Click again to remove';
+                    return;
+                }
+                list.splice(index, 1);
+            }
+            renderTeamList();
+            refreshTeamBar();
+        });
+
+        // Crops the middle-top of the photo to a square and shrinks it to TEAM_PHOTO_SIDE.
+        function squarePhoto(file) {
+            return loadImage(file).then(function (image) {
+                var side = Math.min(image.width, image.height);
+                var sx = Math.round((image.width - side) / 2);
+                var sy = image.height > image.width ? Math.round((image.height - side) * 0.15) : 0;
+                var out = Math.min(TEAM_PHOTO_SIDE, side);
+                var canvas = document.createElement('canvas');
+                canvas.width = canvas.height = out;
+                var ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, out, out);
+                ctx.drawImage(image, sx, sy, side, side, 0, 0, out, out);
+                return canvasToBlob(canvas, 'image/jpeg', IMAGE_QUALITY);
+            });
+        }
+        $('teamPhotoInput').addEventListener('change', function () {
+            var file = this.files && this.files[0];
+            var m = teamPhotoTarget;
+            this.value = '';
+            if (!file || !m || busy) return;
+            setNotice('teamError', '');
+            if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+                setNotice('teamError', T.esc(file.name) + ' is not a supported picture. Use JPG, PNG or WebP.');
+                return;
+            }
+            squarePhoto(file).then(function (blob) {
+                if (!blob) throw new Error('empty');
+                m.file = blob;
+                m.sha = null;
+                m.fileName = (m.id || randomId(6)) + '-' + randomId(5) + '.jpg';
+                m.preview = URL.createObjectURL(blob);
+                m.photoClass = '';
+                renderTeamList();
+                refreshTeamBar();
+            }).catch(function () {
+                setNotice('teamError', T.esc(file.name) + ' could not be read. Try saving it as JPG or PNG.');
+            });
+        });
+
+        $('teamAddBtn').addEventListener('click', function () {
+            if (busy || !team) return;
+            team.list.push(blankMember());
+            renderTeamList();
+            refreshTeamBar();
+            var cards = document.querySelectorAll('#teamList .team-card');
+            var lastCard = cards[cards.length - 1];
+            if (lastCard) { lastCard.scrollIntoView({ block: 'center' }); lastCard.querySelector('input').focus(); }
+        });
+        $('teamDiscardBtn').addEventListener('click', function () {
+            if (busy) return;
+            team = null;
+            setNotice('teamNotice', '');
+            openTeam(true);
+        });
+
+        $('teamSaveBtn').addEventListener('click', function () {
+            if (busy || !teamDirty()) return;
+            setNotice('teamNotice', '');
+            setNotice('teamError', '');
+            var problem = null;
+            team.list.forEach(function (m, index) {
+                if (problem) return;
+                if (!m.name.zh.trim() && !m.name.en.trim()) problem = { index: index, text: 'Every person needs a name.' };
+                else if (m.links.some(function (l) { return !validLink(normalizeLink(l)); })) problem = { index: index, text: 'One of the links for ' + T.esc(m.name.zh || m.name.en) + ' is not a full address. Use something like https://www.linkedin.com/in/yourname or an email address.' };
+            });
+            if (problem) {
+                setNotice('teamError', problem.text);
+                var card = document.querySelectorAll('#teamList .team-card')[problem.index];
+                if (card) card.scrollIntoView({ block: 'center' });
+                return;
+            }
+            var uploads = team.list.filter(function (m) { return m.file && !m.sha; });
+            var chain = Promise.resolve();
+            setTeamBusy(true, 'Saving…', 0.05);
+            uploads.forEach(function (m, index) {
+                chain = chain.then(function () {
+                    setTeamBusy(true, 'Uploading photo ' + (index + 1) + ' of ' + uploads.length + '…', 0.1 + 0.7 * index / uploads.length);
+                    return uploadBlob(m.file).then(function (sha) { m.sha = sha; });
+                });
+            });
+            chain.then(function () {
+                setTeamBusy(true, 'Saving to the website…', 0.9);
+                var payload = teamPayload();
+                return commitChange({
+                    target: 'site',
+                    message: 'Update team',
+                    files: team.list.filter(function (m) { return m.file; }).map(function (m) { return { path: TEAM_DIR + m.fileName, sha: m.sha }; }),
+                    prune: {
+                        dir: TEAM_DIR,
+                        keep: function (next) { return (next.team || []).map(function (m) { return m.photo; }).filter(Boolean); }
+                    },
+                    mutate: function (data) {
+                        if (payload.length) data.team = payload;
+                        else delete data.team;
+                        return data;
+                    }
+                });
+            }).then(function (next) {
+                site = next;
+                team.list.forEach(function (m) {
+                    if (m.file) {
+                        localPreviews[TEAM_DIR + m.fileName] = m.preview;
+                        m.photo = TEAM_DIR + m.fileName;
+                        m.file = null; m.sha = null; m.preview = null;
+                    }
+                    m.links = m.links.map(normalizeLink).filter(validLink);
+                });
+                team.saved = JSON.stringify(teamPayload());
+                setTeamBusy(false);
+                renderTeamList();
+                setNotice('teamNotice', 'Saved. The website updates in about a minute — <a href="index.html#founders" target="_blank" rel="noopener">open the team section ↗</a>');
+                window.scrollTo(0, 0);
+            }).catch(function (err) {
+                setTeamBusy(false, 'Not saved yet. Your changes are still here — try again.');
+                setNotice('teamError', T.esc(explain(err)));
                 window.scrollTo(0, 0);
             });
         });
@@ -2162,7 +2531,7 @@ function plain(value) {
         $('backBtn').addEventListener('click', leaveEditor);
         $('cancelBtn').addEventListener('click', leaveEditor);
         window.addEventListener('beforeunload', function (event) {
-            if (dirty || busy || homeDirty()) { event.preventDefault(); event.returnValue = ''; }
+            if (dirty || busy || homeDirty() || teamDirty()) { event.preventDefault(); event.returnValue = ''; }
         });
 
         /* ---------- Start ---------- */
