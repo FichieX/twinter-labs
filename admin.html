@@ -187,6 +187,16 @@
         .navtab.active { color: #1E2A2E; border-bottom-color: var(--cyan); }
         .navtab .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-left: 7px; vertical-align: middle; }
 
+        /* Admin workspaces */
+        .workspace-bar { background: var(--panel); }
+        .workspace-bar a { display: inline-flex; align-items: center; min-height: 48px; text-decoration: none; }
+        .workspace-bar a[aria-current="page"] { color: #1E2A2E; border-bottom-color: var(--cyan); }
+        .custom-workspace-active { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+        .custom-workspace-active #signOutBtn { display: none; }
+        .custom-workspace-active > .topbar, .custom-workspace-active > .workspace-bar { flex: none; }
+        .custom-workspace { flex: 1; min-height: 0; }
+        .custom-workspace iframe { display: block; width: 100%; height: 100%; border: 0; }
+
         /* Home page editor */
         /* Team tab */
         .team-card { display: grid; grid-template-columns: 132px 1fr; gap: 20px; margin-bottom: 20px; }
@@ -292,6 +302,14 @@
         </div>
     </header>
 
+    <nav class="tabsbar workspace-bar" aria-label="Admin workspaces">
+        <div class="tabsbar-inner">
+            <a class="navtab" id="website-workspace-link" href="#website" aria-current="page">Website</a>
+            <a class="navtab" id="custom-workspace-link" href="#custom-sites">Custom Sites / 客製網站</a>
+        </div>
+    </nav>
+
+    <div id="website-workspace">
     <nav class="tabsbar" id="tabsBar" hidden>
         <div class="tabsbar-inner">
             <button type="button" class="navtab" data-view="viewList">Posts</button>
@@ -614,6 +632,35 @@ function plain(value) {
 
     </main>
 
+    </div>
+
+    <section id="custom-workspace" class="custom-workspace" aria-label="Custom Sites admin" hidden>
+        <iframe id="custom-admin-frame" title="Custom Sites admin"></iframe>
+    </section>
+
+    <script>
+    (() => {
+        const website = document.getElementById('website-workspace');
+        const custom = document.getElementById('custom-workspace');
+        const frame = document.getElementById('custom-admin-frame');
+        const websiteLink = document.getElementById('website-workspace-link');
+        const customLink = document.getElementById('custom-workspace-link');
+
+        function showWorkspace() {
+            const showCustom = location.hash === '#custom-sites';
+            website.hidden = showCustom;
+            custom.hidden = !showCustom;
+            document.body.classList.toggle('custom-workspace-active', showCustom);
+            (showCustom ? websiteLink : customLink).removeAttribute('aria-current');
+            (showCustom ? customLink : websiteLink).setAttribute('aria-current', 'page');
+            if (showCustom && !frame.hasAttribute('src')) frame.src = 'cute-admin.html?embedded=1&lang=en';
+        }
+
+        window.addEventListener('hashchange', showWorkspace);
+        showWorkspace();
+    })();
+    </script>
+
     <script src="posts.js"></script>
     <script>
     (function () {
@@ -824,7 +871,7 @@ function plain(value) {
             ['viewSignIn', 'viewList', 'viewEditor', 'viewHome', 'viewTeam', 'viewRequests'].forEach(function (id) { $(id).hidden = id !== view; });
             $('signOutBtn').hidden = view === 'viewSignIn';
             $('tabsBar').hidden = view === 'viewSignIn' || view === 'viewEditor';
-            document.querySelectorAll('.navtab').forEach(function (tab) {
+            document.querySelectorAll('#tabsBar .navtab').forEach(function (tab) {
                 tab.classList.toggle('active', tab.getAttribute('data-view') === view);
             });
             window.scrollTo(0, 0);
@@ -923,7 +970,7 @@ function plain(value) {
             return true;
         }
 
-        document.querySelectorAll('.navtab').forEach(function (tab) {
+        document.querySelectorAll('#tabsBar .navtab').forEach(function (tab) {
             tab.addEventListener('click', function () {
                 if (busy) return;
                 var view = tab.getAttribute('data-view');
@@ -1231,7 +1278,7 @@ function plain(value) {
                 defaults[key] = { zh: zh, en: en };
             }
             doc.querySelectorAll('[data-i18n]').forEach(function (el) {
-                if (el.closest('#teamGrid')) return;   // edited in the Team tab
+                if (el.closest('#teamGrid, #cute')) return;   // edited in the Team or Custom Sites workspace
                 var key = el.getAttribute('data-i18n');
                 var holder = el.closest('section, nav, header, footer');
                 var inline = el.innerHTML.replace(/\s+/g, ' ').trim();

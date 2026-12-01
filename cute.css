@@ -108,3 +108,15 @@
   .tl-cute-admin-table td { display: grid; gap: .3rem; border-bottom: 0; }
   .tl-cute-admin-table td[data-label]::before { content: attr(data-label); font-weight: 700; color: var(--ink); }
 }
+
+/* The Custom Sites workspace uses the outer admin page’s navigation. */
+[data-cute-embedded] .tl-cute-standalone, [data-cute-embedded] #admin-home { display: none; }
+[data-cute-embedded] .tl-cute-nav { justify-content: flex-end; min-height: 3.5rem; }
+[data-cute-embedded] .tl-cute-editor-actions { top: 3.5rem; }
+.tl-cute-media-preview { display: block; width: min(100%, 18rem); max-height: 12rem; border-radius: .625rem; object-fit: contain; }
+.tl-cute-hero { display: grid; align-items: center; gap: 1.25rem; }
+.tl-cute-hero-image { display: block; width: 100%; max-height: 24rem; border-radius: 1rem; object-fit: cover; }
+.tl-cute-hero-image:not([src]) { display: none; }
+@media (min-width: 52rem) {
+  .tl-cute-hero:has(.tl-cute-hero-image[src]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

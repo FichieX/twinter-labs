@@ -41,12 +41,16 @@
         ig_handle: ['Instagram 帳號', 'Instagram handle'], line_url: ['LINE 網址', 'LINE URL'],
         whatsapp_number: ['WhatsApp 國際電話（含國碼）', 'WhatsApp number (with country code)'],
         hero_title: ['目錄標題', 'Catalog heading'], hero_intro: ['目錄簡介', 'Catalog intro'],
+        hero_image: ['目錄圖片', 'Catalog image'], hero_image_alt: ['目錄圖片替代文字', 'Catalog image description'],
+        website_admin: ['網站管理', 'Website admin'],
         order_note: ['訂購說明', 'Order note'], invalid_upload: ['請使用支援的媒體檔案（上限 50 MB）。', 'Select a supported media file under 50 MB.'],
         invalid_url: ['請輸入有效的 HTTPS 網址或站內路徑。', 'Enter a valid HTTPS URL or site path.'],
         category_required: ['請先新增分類。', 'Add a category first.']
     };
 
-    const state = { lang: new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh', tab: 'templates', orders: [], filter: '' };
+    const params = new URLSearchParams(location.search);
+    if (params.get('embedded') === '1' && window.parent !== window) document.body.dataset.cuteEmbedded = '';
+    const state = { lang: params.get('lang') === 'en' ? 'en' : 'zh', tab: 'templates', orders: [], filter: '' };
     const t = key => text[key]?.[state.lang === 'en' ? 1 : 0] || key;
     const local = (row, key) => row?.[key + '_' + state.lang] || row?.[key + '_en'] || row?.[key + '_zh'] || '';
     const workspace = $('admin-workspace');
@@ -400,6 +404,15 @@
         const file = control(name + '_file', '', { type: 'file' });
         file.accept = kind === 'video' ? 'video/mp4,video/webm,video/quicktime' : 'image/jpeg,image/png,image/webp,image/avif,image/gif';
         group.append(namedField(name, value), field(t(name) + ' · ' + t('media_help'), file));
+        const image = kind === 'image' && cute.url(value);
+        if (image) {
+            const preview = el('img', 'tl-cute-media-preview');
+            preview.alt = t(name);
+            preview.loading = 'lazy';
+            preview.addEventListener('error', () => preview.remove(), { once: true });
+            preview.src = image;
+            group.append(preview);
+        }
         return group;
     }
 
@@ -448,6 +461,17 @@
         }
         if (table !== 'templates') return values;
         if (values.demo_url && !cute.url(values.demo_url, true)) throw issue('invalid_url');
+        for (const list of form.querySelectorAll('[data-list]')) {
+            values[list.dataset.list] = [...list.querySelectorAll('[data-pair]')].map(pair => ({
+                zh: pair.querySelector('[name="item_zh"]').value.trim(),
+                en: pair.querySelector('[name="item_en"]').value.trim()
+            }));
+        }
+        await saveMediaFields(form, values, values.slug);
+        return values;
+    }
+
+    async function saveMediaFields(form, values, slug) {
         const uploads = [];
         for (const group of form.querySelectorAll('[data-media]')) {
             const name = group.dataset.media;
@@ -460,23 +484,17 @@
                 throw issue('invalid_url');
             }
         }
-        for (const list of form.querySelectorAll('[data-list]')) {
-            values[list.dataset.list] = [...list.querySelectorAll('[data-pair]')].map(pair => ({
-                zh: pair.querySelector('[name="item_zh"]').value.trim(),
-                en: pair.querySelector('[name="item_en"]').value.trim()
-            }));
-        }
+        if (!uploads.length) return;
         const bucket = db.storage.from('media');
         for (const { name, input, file } of uploads) {
             const extension = file.name.split('.').pop().toLowerCase().match(/^[a-z0-9]{1,8}$/)?.[0] || 'media';
-            const folder = name === 'video_url' ? 'videos' : name === 'poster_image' ? 'posters' : 'covers';
-            const path = folder + '/' + values.slug + '-' + crypto.randomUUID() + '.' + extension;
+            const folder = { video_url: 'videos', poster_image: 'posters', cover_image: 'covers', hero_image: 'catalog' }[name];
+            const path = folder + '/' + slug + '-' + crypto.randomUUID() + '.' + extension;
             await cute.checked(bucket.upload(path, file, { contentType: file.type }));
             values[name] = bucket.getPublicUrl(path).data.publicUrl;
             form.elements[name].value = values[name];
             input.value = '';
         }
-        return values;
     }
 
     function renderEditor(table) {
@@ -530,16 +548,22 @@
         for (const key of ['hero_title', 'hero_intro', 'order_note']) {
             form.append(languageFields(key, settings, { type: key === 'hero_title' ? 'text' : 'textarea' }));
         }
-        form.append(unsavedLabel(), saveButton());
+        form.append(mediaField('hero_image', settings.hero_image, 'image'),
+            languageFields('hero_image_alt', settings), unsavedLabel(), saveButton());
         allowEdits(form);
         form.onsubmit = event => {
             event.preventDefault();
-            const changed = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
+            const fields = [...new FormData(form)].filter(([, value]) => typeof value === 'string');
+            const changed = Object.fromEntries(fields.map(([key, value]) => [key, value.trim()]));
             mutate(section, async () => {
                 if (changed.line_url && !cute.url(changed.line_url, true)) throw issue('invalid_url');
+                await saveMediaFields(form, changed, 'custom-sites');
                 const records = Object.entries(changed).map(([key, value]) => ({ key, value }));
                 await cute.checked(db.from('settings').upsert(records));
-            }, () => Object.assign(settings, changed));
+            }, () => {
+                Object.assign(settings, changed);
+                render();
+            });
         };
         section.append(form);
         workspace.append(section);

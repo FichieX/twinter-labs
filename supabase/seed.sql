@@ -25,7 +25,7 @@ on conflict (id) do nothing;
 
 insert into public.settings (key, value) values
   ('ig_handle', 'twinterlabs'),
-  ('line_url', 'https://line.me/ti/p/rsc69htRfX'),
+  ('line_url', 'https://line.me/R/ti/p/%40618otvgv'),
   ('whatsapp_number', ''),
   ('hero_title_zh', '客製可愛網站'),
   ('hero_title_en', 'Custom Cute Websites'),

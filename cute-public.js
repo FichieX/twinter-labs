@@ -131,6 +131,20 @@
         const grid = $('cute-catalog');
         put('cute-title', data && choose(data.settings, 'hero_title') || t('title'));
         put('cute-intro', data && choose(data.settings, 'hero_intro') || t('intro'));
+        const image = $('cute-hero-image');
+        if (data && image) {
+            image.alt = choose(data.settings, 'hero_image_alt');
+            const src = cute.url(data.settings.hero_image);
+            if (src && !image.dataset.requested) {
+                image.dataset.requested = 'true';
+                image.addEventListener('error', () => {
+                    image.hidden = true;
+                    image.removeAttribute('src');
+                }, { once: true });
+                image.src = src;
+                image.hidden = false;
+            }
+        }
         if (status === 'loading') return;
         grid.setAttribute('aria-busy', 'false');
         grid.replaceChildren();
@@ -294,7 +308,10 @@
             channels.append(link('Instagram DM @' + instagram, 'https://www.instagram.com/' + instagram + '/', false, true));
         }
         const line = cute.url(settings.line_url, true);
-        if (line) channels.append(link('LINE', line, false, true));
+        if (line) {
+            const id = /^https:\/\/line\.me\/R\/ti\/p\/(?:%40|@)([a-z\d_.-]+)(?:[/?#]|$)/i.exec(line)?.[1];
+            channels.append(link(id ? 'LINE @' + id : 'LINE', line, false, true));
+        }
         const number = (settings.whatsapp_number || '').replace(/[^\d]/g, '');
         if (/^[1-9]\d{6,14}$/.test(number)) {
             const title = choose(row, 'title');
