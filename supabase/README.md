@@ -1,7 +1,7 @@
 # Custom Cute Websites setup
 
 1. Create a Supabase project in your organization. Wait for the database to finish provisioning and keep the Data API enabled.
-2. In the project dashboard, open **SQL Editor**. Run [schema.sql](schema.sql) in a new query. Run [seed.sql](seed.sql) in a second query. The schema creates the tables, permissions and public `media` bucket. The seed adds the four categories, six templates, five add-ons and starter settings. Re-running the seed preserves existing rows.
+2. In the project dashboard, open **SQL Editor**. Run [schema.sql](schema.sql) in a new query. Run [seed.sql](seed.sql) in a second query. The schema creates the tables, permissions and public `media` bucket. The seed adds the four categories, four templates, five add-ons and starter settings. Re-running the seed preserves existing rows.
 3. Open **Authentication → Users → Add user → Create new user**. Enter your email and a password. Use **Auto Confirm User** for the account you are creating yourself, or confirm the email before signing in. You can disable public sign-ups in the Auth settings because the order form accepts signed-out visitors. [Supabase password-based Auth](https://supabase.com/docs/guides/auth/passwords)
 4. In **SQL Editor**, add the same email to the allowlist. Replace the sample address with your admin email.
 
@@ -13,8 +13,10 @@
 
 5. Use the project's **Connect** panel to copy the **Project URL** (typically `https://<project-ref>.supabase.co`). Under **Settings → API Keys**, copy the legacy **anon** key or the **Publishable key** (starts with `sb_publishable_`). Paste them into [supabase-config.js](../supabase-config.js), in `url` and `anonKey` respectively. The browser configuration must only contain a public key. Keep the service-role key, secret keys and database password outside this repository. [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys)
 6. Open `cute-admin.html` on the same origin as the site and sign in. In **Settings**, enter your WhatsApp number in international format with country code, such as `+886912345678`. The site shows WhatsApp once a valid number is saved. The seeded Instagram and LINE contacts can also be edited here.
-7. Update the placeholder prices and optional media in **Templates** and **Add-ons**. Upload a cover, poster or video from the template editor and click **Save** to publish the file reference. The Christmas promo uses the local video and poster by default. The `media` bucket is publicly readable and intended for template previews. [Supabase Storage buckets](https://supabase.com/docs/guides/storage/buckets/fundamentals)
+7. In **Templates** or **Add-ons**, select **Edit price** beside the current amount, enter a new price and click **Save**. Use **Edit** to change the other fields, including template delivery time, copy and media. Upload a cover, poster or video from the template editor and click **Save** to publish the file reference. The `media` bucket is publicly readable and intended for template previews. [Supabase Storage buckets](https://supabase.com/docs/guides/storage/buckets/fundamentals)
 8. In a separate signed-out window, open the catalog, choose a live template and submit a test order. Sign in as the admin to confirm it appears in **Orders** and can be updated. The order form records requests in Supabase for you to respond to.
+
+If you ran the earlier seed that included the Christmas promo and advent calendar, run [hide-christmas-templates.sql](hide-christmas-templates.sql) in **SQL Editor**. It hides both templates from the public catalog while retaining their records and associated orders.
 
 ## Local preview
 

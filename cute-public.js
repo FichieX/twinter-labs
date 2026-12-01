@@ -143,8 +143,11 @@
         const focused = tabs.contains(document.activeElement);
         tabs.setAttribute('aria-label', t('categories'));
         tabs.replaceChildren();
-        const categories = new Map(data.categories.map(category => [category.id, category]));
-        for (const [id, label] of [['', t('all')], ...data.categories.map(row => [row.id, choose(row, 'name')])]) {
+        const populated = new Set(data.templates.map(row => row.category_id));
+        const visibleCategories = data.categories.filter(category => populated.has(category.id));
+        const categories = new Map(visibleCategories.map(category => [category.id, category]));
+        if (!categories.has(dataState.selected)) dataState.selected = '';
+        for (const [id, label] of [['', t('all')], ...visibleCategories.map(row => [row.id, choose(row, 'name')])]) {
             const button = el('button', 'tl-button tl-outline', label);
             button.type = 'button';
             button.setAttribute('aria-pressed', String(dataState.selected === id));

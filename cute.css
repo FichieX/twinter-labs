@@ -71,6 +71,13 @@
 .tl-cute-admin-item { padding: .7rem; display: grid; gap: .35rem; border: 1px solid var(--line); border-radius: .75rem; }
 .tl-cute-admin-item[data-drop="true"] { border-color: var(--mint-deep); background: var(--mint-soft); }
 .tl-cute-admin-actions { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.tl-cute-price-edit {
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--mint-deep);
+  font-size: .875rem; font-weight: 700; text-decoration: underline; text-underline-offset: .18em;
+}
+.tl-cute-editor-actions {
+  position: sticky; top: 4.25rem; z-index: 1; padding-block: .5rem; background: var(--card);
+}
 .tl-cute-admin-actions button:disabled, .tl-cute-form button:disabled { opacity: .55; cursor: default; }
 .tl-cute-sort-handle { cursor: grab; color: var(--muted); font-size: 1.25rem; padding-inline: .4rem; user-select: none; }
 .tl-cute-order-details { display: grid; gap: .35rem; }

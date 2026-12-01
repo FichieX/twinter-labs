@@ -17,7 +17,7 @@
         templates: ['範本', 'Templates'], categories: ['分類', 'Categories'], addons: ['加購項目', 'Add-ons'],
         orders: ['訂單', 'Orders'], settings: ['設定', 'Settings'],
         add: ['新增', 'Add'], edit: ['編輯', 'Edit'], close: ['關閉', 'Close'], save: ['儲存', 'Save'],
-        preview: ['預覽', 'Preview'], slug: ['網址代稱', 'URL slug'], category_id: ['分類', 'Category'],
+        edit_price: ['修改價格', 'Edit price'], preview: ['預覽', 'Preview'], slug: ['網址代稱', 'URL slug'], category_id: ['分類', 'Category'],
         title: ['標題', 'Title'], tagline: ['簡介', 'Tagline'], description: ['詳細說明', 'Description'],
         demo_url: ['範例網址', 'Demo URL'], cover_image: ['封面圖片', 'Cover image'], poster_image: ['影片預覽圖', 'Video poster'],
         video_url: ['示範影片', 'Demo video'], media_help: ['輸入 HTTPS 網址或站內路徑，或選擇檔案後儲存上傳。', 'Enter an HTTPS URL or site path, or select a file and save to upload.'],
@@ -320,10 +320,19 @@
             const item = el('li', 'tl-cute-admin-item');
             item.dataset.row = row.id;
             const title = el('div');
-            title.append(el('strong', '', local(row, templates ? 'title' : 'name')));
+            const name = local(row, templates ? 'title' : 'name');
+            title.append(el('strong', '', name));
             const info = [templates ? t(row.status) : t(row.visible ? 'visible' : 'hidden'), row.slug];
-            if (table === 'addons') info.push('NT$ ' + row.price);
             title.append(el('p', 'tl-cute-small', info.filter(Boolean).join(' · ')));
+            if (templates || table === 'addons') {
+                const priceField = templates ? 'price_from' : 'price';
+                const price = Number(row[priceField]).toLocaleString(state.lang === 'en' ? 'en-US' : 'zh-TW');
+                const priceButton = button('edit_price', () => editRow(row, priceField));
+                priceButton.className = 'tl-cute-price-edit';
+                priceButton.textContent = t('edit_price') + ' · NT$ ' + price;
+                priceButton.setAttribute('aria-label', priceButton.textContent + ' · ' + name);
+                title.append(priceButton);
+            }
             const actions = el('div', 'tl-cute-admin-actions');
             if (templates) {
                 const up = button('move_up', () => reorder(rows, row.id, i - 1));
@@ -340,7 +349,7 @@
         workspace.append(section);
     }
 
-    function editRow(row) {
+    function editRow(row, focusField) {
         if (!discard()) return;
         if (state.tab === 'templates' && !state.catalog.categories.length) {
             setNotice('category_required', true);
@@ -351,7 +360,8 @@
         dirty(false);
         setNotice();
         render();
-        workspace.querySelector('input, select')?.focus();
+        const selector = focusField ? '[name="' + focusField + '"]' : 'input, select';
+        workspace.querySelector(selector)?.focus();
     }
 
     function previewLink(row) {
@@ -398,6 +408,10 @@
         form.append(namedField('slug', row.slug, { required: true, pattern: '[a-z0-9]+(-[a-z0-9]+)*' }),
             namedField('category_id', row.category_id, { required: true, options: categories }));
         if (!row.category_id) form.elements.category_id.selectedIndex = 0;
+        const numbers = el('div', 'tl-cute-fields');
+        numbers.append(namedField('price_from', row.price_from ?? 0, { type: 'number', min: 0, required: true }),
+            namedField('delivery_days', row.delivery_days ?? 3, { type: 'number', min: 1, required: true }));
+        form.append(numbers, namedField('status', row.status || 'hidden', { options: statusOptions(templateStatuses) }));
         for (const key of ['title', 'tagline', 'description', 'price_note', 'badge']) {
             form.append(languageFields(key, row, { required: key === 'title', type: key === 'description' ? 'textarea' : 'text' }));
         }
@@ -407,10 +421,6 @@
             mediaField('video_url', row.video_url, 'video'),
             bilingualList('features', row.features),
             bilingualList('customizable', row.customizable));
-        const numbers = el('div', 'tl-cute-fields');
-        numbers.append(namedField('price_from', row.price_from ?? 0, { type: 'number', min: 0, required: true }),
-            namedField('delivery_days', row.delivery_days ?? 3, { type: 'number', min: 1, required: true }));
-        form.append(numbers, namedField('status', row.status || 'hidden', { options: statusOptions(templateStatuses) }));
         if (row.updated_at) {
             form.append(el('p', 'tl-cute-small', t('updated_at') + ' · ' + dateTime(row.updated_at)));
         }
@@ -474,7 +484,7 @@
         const section = panel(row.id ? 'edit' : 'add');
         const form = el('form', 'tl-cute-form');
         const nextSort = Math.max(0, ...state.catalog[table].map(item => item.sort)) + 10;
-        const actions = el('div', 'tl-cute-admin-actions');
+        const actions = el('div', 'tl-cute-admin-actions tl-cute-editor-actions');
         const close = button('close', () => {
             if (!discard()) return;
             state.editing = undefined;
@@ -484,9 +494,11 @@
         });
         actions.append(saveButton(), close);
         if (row.id && table === 'templates') actions.append(previewLink(row));
+        actions.append(unsavedLabel());
+        form.append(actions);
         if (table === 'templates') templateFields(form, row);
         else collectionFields(form, table, row);
-        form.append(namedField('sort', row.sort ?? nextSort, { type: 'number', required: true }), unsavedLabel(), actions);
+        form.append(namedField('sort', row.sort ?? nextSort, { type: 'number', required: true }));
         allowEdits(form);
         form.onsubmit = event => {
             event.preventDefault();
