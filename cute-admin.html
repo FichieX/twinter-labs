@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>客製網站管理 | Twinter Labs</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tw-config.js?v=20261119"></script>
+    <link rel="stylesheet" href="theme.css?v=20261119">
+    <link rel="stylesheet" href="cute.css">
+    <script src="supabase-config.js" defer></script>
+    <script src="cute-data.js" defer></script>
+    <script src="cute-admin.js" defer></script>
+</head>
+<body class="bg-paper text-ink2 antialiased" data-cute-page="admin">
+    <nav class="tl-cute-sticky">
+        <div class="tl-container tl-cute-nav">
+            <a class="tl-brand" href="index.html#cute" id="admin-home">
+                <img src="images/logo.svg" width="38" height="38" alt="">
+                <span>Twinter Labs</span>
+            </a>
+            <div class="tl-cute-actions">
+                <button id="admin-lang" class="tl-button tl-outline" type="button">EN</button>
+                <button id="admin-logout" class="tl-button tl-outline" type="button" data-i18n="logout" hidden>登出</button>
+            </div>
+        </div>
+    </nav>
+    <main class="tl-container tl-cute-detail">
+        <h1 class="tl-heading" data-i18n="heading">客製網站管理</h1>
+        <form id="admin-login" class="tl-cute-panel tl-cute-form max-w-lg mt-4" hidden>
+            <h2 data-i18n="login">管理員登入</h2>
+            <label class="tl-cute-field"><span data-i18n="email">電子郵件</span><input name="email" class="tl-cute-input" type="email" autocomplete="username" required></label>
+            <label class="tl-cute-field"><span data-i18n="password">密碼</span><input name="password" class="tl-cute-input" type="password" autocomplete="current-password" required></label>
+            <button class="tl-button tl-primary" type="submit" data-i18n="sign_in">登入</button>
+        </form>
+        <div id="admin-notice" class="tl-cute-notice mt-4" role="status"></div>
+        <div id="admin-app" hidden>
+            <nav id="admin-tabs" class="tl-cute-tabs" aria-label="管理功能"></nav>
+            <div id="admin-workspace" class="tl-cute-stack"></div>
+        </div>
+    </main>
+    <dialog id="admin-dialog" class="tl-cute-dialog tl-cute-panel" aria-labelledby="admin-dialog-title"></dialog>
+</body>
+</html>

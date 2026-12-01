@@ -1,0 +1,445 @@
+{
+  "categories": [
+    {
+      "id": "ba71f1dd-f725-5027-9ddb-fda2ce40ea2a",
+      "slug": "couple",
+      "name_zh": "情侶",
+      "name_en": "Couple",
+      "sort": 10,
+      "visible": true
+    },
+    {
+      "id": "8bf85e27-7a6a-55d1-95dc-7b89c7432406",
+      "slug": "invitations",
+      "name_zh": "邀請函",
+      "name_en": "Invitations",
+      "sort": 20,
+      "visible": true
+    },
+    {
+      "id": "bccd8313-905c-5a90-b860-18a9d9bb1c6f",
+      "slug": "business",
+      "name_zh": "商家",
+      "name_en": "Business",
+      "sort": 30,
+      "visible": true
+    },
+    {
+      "id": "7b7ad705-9c42-50fd-a441-163d3a99147b",
+      "slug": "gifts",
+      "name_zh": "送禮",
+      "name_en": "Gifts",
+      "sort": 40,
+      "visible": true
+    }
+  ],
+  "templates": [
+    {
+      "id": "51a12bed-4f8f-5220-8149-b0d0a5bc9320",
+      "slug": "date-invitation",
+      "category_id": "ba71f1dd-f725-5027-9ddb-fda2ce40ea2a",
+      "title_zh": "蠟筆手繪約會邀請",
+      "title_en": "Date invitation (crayon)",
+      "tagline_zh": "用一張手繪卡片問對方要不要約會。",
+      "tagline_en": "Ask them out with a hand-drawn card.",
+      "description_zh": "帶點童趣的蠟筆畫風，適合安排一場驚喜約會。",
+      "description_en": "A playful crayon-style invitation for a surprise date.",
+      "demo_url": "https://blaiirytale.github.io/date-invitation/",
+      "cover_image": "",
+      "poster_image": "",
+      "video_url": "",
+      "features": [
+        {
+          "zh": "手繪風邀請與互動回覆",
+          "en": "Hand-drawn invitation and interactive replies"
+        },
+        {
+          "zh": "手機友善的專屬網頁",
+          "en": "A mobile-friendly website"
+        },
+        {
+          "zh": "可分享的專屬連結與 QR Code",
+          "en": "A shareable link and QR code"
+        }
+      ],
+      "customizable": [
+        {
+          "zh": "名字與稱呼",
+          "en": "Names and nicknames"
+        },
+        {
+          "zh": "你提供的照片",
+          "en": "Your photos"
+        },
+        {
+          "zh": "文字與日期",
+          "en": "Text and dates"
+        },
+        {
+          "zh": "配色",
+          "en": "Color palette"
+        },
+        {
+          "zh": "背景音樂",
+          "en": "Background music"
+        }
+      ],
+      "price_from": 1290,
+      "price_note_zh": "依客製需求與加購項目報價。",
+      "price_note_en": "Final quote depends on customization and add-ons.",
+      "delivery_days": 2,
+      "badge_zh": "熱銷",
+      "badge_en": "Popular",
+      "status": "live",
+      "sort": 10
+    },
+    {
+      "id": "d54d8868-f58c-5bcd-b8ed-ae885a34c695",
+      "slug": "date-invite-boy",
+      "category_id": "ba71f1dd-f725-5027-9ddb-fda2ce40ea2a",
+      "title_zh": "男孩的約會邀請",
+      "title_en": "Boy asks girl",
+      "tagline_zh": "把想說的話做成一份小驚喜。",
+      "tagline_en": "Turn the question you want to ask into a little surprise.",
+      "description_zh": "有互動按鈕的俏皮邀請，可以放進你們的照片和一句私房話。",
+      "description_en": "A playful interactive invitation for your photos and a personal note.",
+      "demo_url": "https://blaiirytale.github.io/date-invite-boy/",
+      "cover_image": "",
+      "poster_image": "",
+      "video_url": "",
+      "features": [
+        {
+          "zh": "互動邀請按鈕",
+          "en": "Interactive invitation buttons"
+        },
+        {
+          "zh": "手機友善的專屬網頁",
+          "en": "A mobile-friendly website"
+        },
+        {
+          "zh": "可分享的專屬連結與 QR Code",
+          "en": "A shareable link and QR code"
+        }
+      ],
+      "customizable": [
+        {
+          "zh": "名字與稱呼",
+          "en": "Names and nicknames"
+        },
+        {
+          "zh": "你提供的照片",
+          "en": "Your photos"
+        },
+        {
+          "zh": "文字與日期",
+          "en": "Text and dates"
+        },
+        {
+          "zh": "配色",
+          "en": "Color palette"
+        },
+        {
+          "zh": "背景音樂",
+          "en": "Background music"
+        }
+      ],
+      "price_from": 1390,
+      "price_note_zh": "依客製需求與加購項目報價。",
+      "price_note_en": "Final quote depends on customization and add-ons.",
+      "delivery_days": 2,
+      "badge_zh": "",
+      "badge_en": "",
+      "status": "live",
+      "sort": 20
+    },
+    {
+      "id": "00191111-50d5-55e8-b45b-d08812580d7c",
+      "slug": "wedding-invite",
+      "category_id": "8bf85e27-7a6a-55d1-95dc-7b89c7432406",
+      "title_zh": "婚禮電子喜帖",
+      "title_en": "Wedding invitation",
+      "tagline_zh": "一個連結分享婚禮資訊與你們的故事。",
+      "tagline_en": "Share your wedding details and story in one link.",
+      "description_zh": "把婚禮時間、地點與合照收進一張手機電子喜帖。",
+      "description_en": "Collect your wedding schedule, venue, and photos in a mobile invitation.",
+      "demo_url": "https://blaiirytale.github.io/wedding-invite/",
+      "cover_image": "",
+      "poster_image": "",
+      "video_url": "",
+      "features": [
+        {
+          "zh": "婚禮資訊與地點",
+          "en": "Wedding details and venue"
+        },
+        {
+          "zh": "手機友善的專屬網頁",
+          "en": "A mobile-friendly website"
+        },
+        {
+          "zh": "可分享的專屬連結與 QR Code",
+          "en": "A shareable link and QR code"
+        }
+      ],
+      "customizable": [
+        {
+          "zh": "名字與稱呼",
+          "en": "Names and nicknames"
+        },
+        {
+          "zh": "你提供的照片",
+          "en": "Your photos"
+        },
+        {
+          "zh": "文字與日期",
+          "en": "Text and dates"
+        },
+        {
+          "zh": "配色",
+          "en": "Color palette"
+        },
+        {
+          "zh": "背景音樂",
+          "en": "Background music"
+        }
+      ],
+      "price_from": 2690,
+      "price_note_zh": "依客製需求與加購項目報價。",
+      "price_note_en": "Final quote depends on customization and add-ons.",
+      "delivery_days": 5,
+      "badge_zh": "熱銷",
+      "badge_en": "Popular",
+      "status": "live",
+      "sort": 30
+    },
+    {
+      "id": "c4ea4f7a-0c0e-54b6-bfff-f307cb450f17",
+      "slug": "birthday-invite",
+      "category_id": "8bf85e27-7a6a-55d1-95dc-7b89c7432406",
+      "title_zh": "Y2K 生日邀請函",
+      "title_en": "Birthday invitation (Y2K)",
+      "tagline_zh": "把生日派對變成復古網路小卡。",
+      "tagline_en": "Give your birthday party a throwback web invitation.",
+      "description_zh": "用 Y2K 風格分享派對時間、地點與照片。",
+      "description_en": "Share your party date, venue, and photos in a Y2K-themed invitation.",
+      "demo_url": "https://blaiirytale.github.io/birthday-invite/",
+      "cover_image": "",
+      "poster_image": "",
+      "video_url": "",
+      "features": [
+        {
+          "zh": "派對資訊與復古版面",
+          "en": "Party details and retro layout"
+        },
+        {
+          "zh": "手機友善的專屬網頁",
+          "en": "A mobile-friendly website"
+        },
+        {
+          "zh": "可分享的專屬連結與 QR Code",
+          "en": "A shareable link and QR code"
+        }
+      ],
+      "customizable": [
+        {
+          "zh": "名字與稱呼",
+          "en": "Names and nicknames"
+        },
+        {
+          "zh": "你提供的照片",
+          "en": "Your photos"
+        },
+        {
+          "zh": "文字與日期",
+          "en": "Text and dates"
+        },
+        {
+          "zh": "配色",
+          "en": "Color palette"
+        },
+        {
+          "zh": "背景音樂",
+          "en": "Background music"
+        }
+      ],
+      "price_from": 1690,
+      "price_note_zh": "依客製需求與加購項目報價。",
+      "price_note_en": "Final quote depends on customization and add-ons.",
+      "delivery_days": 3,
+      "badge_zh": "新品",
+      "badge_en": "New",
+      "status": "live",
+      "sort": 40
+    },
+    {
+      "id": "0fe9aea9-d0d0-5664-aed8-df9f54d8cb83",
+      "slug": "xmas-promo",
+      "category_id": "bccd8313-905c-5a90-b860-18a9d9bb1c6f",
+      "title_zh": "聖誕促銷與優惠券",
+      "title_en": "Christmas promo + coupon",
+      "tagline_zh": "用季節限定的頁面分享店家優惠。",
+      "tagline_en": "Share a seasonal offer with a festive landing page.",
+      "description_zh": "把活動內容和優惠券放在同一頁，讓顧客從手機開啟。",
+      "description_en": "Put your Christmas campaign and coupon on one mobile-friendly page.",
+      "demo_url": "https://blaiirytale.github.io/xmas-promo/",
+      "cover_image": "",
+      "poster_image": "images/xmas-promo-poster.jpg",
+      "video_url": "videos/xmas-promo-demo.mp4",
+      "features": [
+        {
+          "zh": "活動介紹與優惠券互動",
+          "en": "Campaign details and interactive coupon"
+        },
+        {
+          "zh": "手機友善的專屬網頁",
+          "en": "A mobile-friendly website"
+        },
+        {
+          "zh": "可分享的專屬連結與 QR Code",
+          "en": "A shareable link and QR code"
+        }
+      ],
+      "customizable": [
+        {
+          "zh": "名字與稱呼",
+          "en": "Names and nicknames"
+        },
+        {
+          "zh": "你提供的照片",
+          "en": "Your photos"
+        },
+        {
+          "zh": "文字與日期",
+          "en": "Text and dates"
+        },
+        {
+          "zh": "配色",
+          "en": "Color palette"
+        },
+        {
+          "zh": "背景音樂",
+          "en": "Background music"
+        }
+      ],
+      "price_from": 3490,
+      "price_note_zh": "依客製需求與加購項目報價。",
+      "price_note_en": "Final quote depends on customization and add-ons.",
+      "delivery_days": 5,
+      "badge_zh": "新品",
+      "badge_en": "New",
+      "status": "live",
+      "sort": 50
+    },
+    {
+      "id": "632d4fe9-046c-537e-939d-5a95b5120ab3",
+      "slug": "christmas-advent",
+      "category_id": "7b7ad705-9c42-50fd-a441-163d3a99147b",
+      "title_zh": "聖誕倒數禮物網站",
+      "title_en": "Christmas gift site (advent calendar)",
+      "tagline_zh": "每天開一格，慢慢拆開你的聖誕心意。",
+      "tagline_en": "Open a new door each day to discover a little Christmas surprise.",
+      "description_zh": "把照片和祝福藏在聖誕倒數格子裡。",
+      "description_en": "Hide photos and messages behind the doors of an advent calendar.",
+      "demo_url": "",
+      "cover_image": "",
+      "poster_image": "",
+      "video_url": "",
+      "features": [
+        {
+          "zh": "聖誕倒數格子與每日留言",
+          "en": "Advent calendar and daily messages"
+        },
+        {
+          "zh": "手機友善的專屬網頁",
+          "en": "A mobile-friendly website"
+        },
+        {
+          "zh": "可分享的專屬連結與 QR Code",
+          "en": "A shareable link and QR code"
+        }
+      ],
+      "customizable": [
+        {
+          "zh": "名字與稱呼",
+          "en": "Names and nicknames"
+        },
+        {
+          "zh": "你提供的照片",
+          "en": "Your photos"
+        },
+        {
+          "zh": "文字與日期",
+          "en": "Text and dates"
+        },
+        {
+          "zh": "配色",
+          "en": "Color palette"
+        },
+        {
+          "zh": "背景音樂",
+          "en": "Background music"
+        }
+      ],
+      "price_from": 2390,
+      "price_note_zh": "依客製需求與加購項目報價。",
+      "price_note_en": "Final quote depends on customization and add-ons.",
+      "delivery_days": 4,
+      "badge_zh": "即將推出",
+      "badge_en": "Coming soon",
+      "status": "coming_soon",
+      "sort": 60
+    }
+  ],
+  "addons": [
+    {
+      "id": "abb72997-5f9a-5996-9809-01c16d12c13d",
+      "name_zh": "加購照片",
+      "name_en": "Extra photos",
+      "price": 200,
+      "visible": true,
+      "sort": 10
+    },
+    {
+      "id": "c1b41870-4697-5e3a-b734-157e8ac60f24",
+      "name_zh": "加入背景音樂",
+      "name_en": "Background music",
+      "price": 300,
+      "visible": true,
+      "sort": 20
+    },
+    {
+      "id": "20fe2652-25b6-5c37-81bc-6221abdbaebf",
+      "name_zh": "24 小時急件",
+      "name_en": "24-hour rush",
+      "price": 900,
+      "visible": true,
+      "sort": 30
+    },
+    {
+      "id": "070d5999-e897-5324-a865-ef661593543a",
+      "name_zh": "自訂網域",
+      "name_en": "Custom domain",
+      "price": 800,
+      "visible": true,
+      "sort": 40
+    },
+    {
+      "id": "e5c3877e-10b5-5438-8cb0-5e00b81ec80c",
+      "name_zh": "延長上線時間",
+      "name_en": "Extended hosting",
+      "price": 500,
+      "visible": true,
+      "sort": 50
+    }
+  ],
+  "settings": {
+    "ig_handle": "twinterlabs",
+    "line_url": "https://line.me/ti/p/rsc69htRfX",
+    "whatsapp_number": "",
+    "hero_title_zh": "客製可愛網站",
+    "hero_title_en": "Custom Cute Websites",
+    "hero_intro_zh": "100% 客製化：名字、照片、文字、顏色、音樂都能改",
+    "hero_intro_en": "Fully customizable: names, photos, text, colors, music",
+    "order_note_zh": "有指定日期的話，請在表單告訴我們。",
+    "order_note_en": "Have a date in mind? Include it in your request."
+  }
+}

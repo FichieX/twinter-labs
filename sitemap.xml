@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.twinterlabs.com/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -20,4 +20,24 @@
     <lastmod>2026-11-16</lastmod>
     <priority>0.7</priority>
   </url>
+  <!-- Custom Sites templates -->
+  <url>
+    <loc>https://www.twinterlabs.com/templates/date-invitation.html</loc>
+  </url>
+  <url>
+    <loc>https://www.twinterlabs.com/templates/date-invite-boy.html</loc>
+  </url>
+  <url>
+    <loc>https://www.twinterlabs.com/templates/wedding-invite.html</loc>
+  </url>
+  <url>
+    <loc>https://www.twinterlabs.com/templates/birthday-invite.html</loc>
+  </url>
+  <url>
+    <loc>https://www.twinterlabs.com/templates/xmas-promo.html</loc>
+  </url>
+  <url>
+    <loc>https://www.twinterlabs.com/templates/christmas-advent.html</loc>
+  </url>
+  <!-- End Custom Sites templates -->
 </urlset>
