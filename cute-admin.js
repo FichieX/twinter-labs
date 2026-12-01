@@ -370,7 +370,7 @@
 
     function previewLink(row) {
         const link = translated('a', 'preview', 'tl-button tl-outline');
-        link.href = cute.detailURL(row.slug, state.lang) + (row.status === 'hidden' ? '&preview=1' : '');
+        link.href = cute.detailURL(row.slug, state.lang) + (row.status !== 'live' ? '&preview=1' : '');
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         return link;

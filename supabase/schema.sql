@@ -118,17 +118,29 @@ begin
 end;
 $$;
 
+grant usage on schema public to anon, authenticated;
+
 grant select on public.categories, public.templates, public.addons, public.settings to anon;
-create policy cute_public_categories on public.categories for select to anon, authenticated using (visible);
-create policy cute_public_templates on public.templates for select to anon, authenticated using (status <> 'hidden');
+create policy cute_public_categories on public.categories for select to anon, authenticated using (
+  visible and exists (
+    select 1 from public.templates where category_id = categories.id and status = 'live'
+  )
+);
+create policy cute_public_templates on public.templates for select to anon, authenticated using (status = 'live');
 create policy cute_public_addons on public.addons for select to anon, authenticated using (visible);
-create policy cute_public_settings on public.settings for select to anon, authenticated using (true);
+create policy cute_public_settings on public.settings for select to anon, authenticated using (
+  key in (
+    'ig_handle', 'line_url', 'whatsapp_number', 'order_note_zh', 'order_note_en',
+    'hero_title_zh', 'hero_title_en', 'hero_intro_zh', 'hero_intro_en',
+    'hero_image', 'hero_image_alt_zh', 'hero_image_alt_en'
+  )
+);
 
 grant insert (name, contact_method, contact, template_id, event_date, budget, message, addons, privacy_consent)
 on public.orders to anon;
 create policy cute_public_order on public.orders for insert to anon with check (
   privacy_consent and status = 'new' and admin_note = ''
-  and exists (select 1 from public.templates where id = template_id and status = 'live')
+  and exists (select 1 from public.templates where id = orders.template_id and status = 'live')
 );
 
 -- One statement updates the full order with rollback on failure. RLS still applies.
@@ -164,5 +176,15 @@ on conflict (id) do update set public = excluded.public, file_size_limit = exclu
 create policy cute_admin_media on storage.objects for all to authenticated
 using (bucket_id = 'media' and (select public.is_cute_admin()))
 with check (bucket_id = 'media' and (select public.is_cute_admin()));
+
+-- Protect this bucket against broader policies that may exist for other buckets.
+-- Downloads through the public object URL continue to use Supabase Storage's public bucket access.
+create policy cute_media_anon_guard on storage.objects as restrictive for all to anon
+using (bucket_id <> 'media')
+with check (bucket_id <> 'media');
+
+create policy cute_media_member_guard on storage.objects as restrictive for all to authenticated
+using (bucket_id <> 'media' or (select public.is_cute_admin()))
+with check (bucket_id <> 'media' or (select public.is_cute_admin()));
 
 commit;

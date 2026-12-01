@@ -11,7 +11,6 @@
         more: ['了解更多', 'Learn more'],
         title: ['客製可愛網站', 'Custom Cute Websites'],
         intro: ['100% 客製化：名字、照片、文字、顏色、音樂都能改', 'Fully customizable: names, photos, text, colors, music'],
-        offline: ['暫時連不上範本目錄，這裡先顯示示範資料。', 'The live catalog is temporarily unavailable. Here’s a sample catalog to browse.'],
         unavailable: ['暫時無法載入範本，請稍後再試。', 'We couldn’t load the templates. Please try again later.'],
         empty: ['這個分類目前沒有範本。', 'There are no templates in this category yet.'],
         coming: ['即將推出', 'Coming soon'],
@@ -55,7 +54,6 @@
         success: ['已收到你的需求！我們會在 24 小時內回覆。', 'We received your request and will reply within 24 hours.'],
         failed: ['目前無法送出，請重試或透過上方的方式聯絡我們。', 'We couldn’t send your request. Try again or use a contact option above.'],
         sample_order: ['目前是示範目錄。請透過上方的方式聯絡我們。', 'You’re viewing the sample catalog. Use a contact option above to get in touch.'],
-        offline_order: ['表單暫時無法使用，請透過上方的方式聯絡我們。', 'The order form is temporarily unavailable. Use a contact option above to get in touch.'],
         coming_order: ['這款範本即將推出。歡迎先私訊詢問。', 'This template is coming soon. Message us to ask about it.']
     };
 
@@ -127,7 +125,7 @@
     }
 
     function renderHome() {
-        const { data, offline, status } = dataState;
+        const { data, status } = dataState;
         const grid = $('cute-catalog');
         put('cute-title', data && choose(data.settings, 'hero_title') || t('title'));
         put('cute-intro', data && choose(data.settings, 'hero_intro') || t('intro'));
@@ -172,7 +170,7 @@
         const shown = data.templates.filter(row => categories.has(row.category_id) &&
             (!dataState.selected || dataState.selected === row.category_id));
         grid.append(...shown.map(row => card(row, categories.get(row.category_id))));
-        put('cute-notice', [offline && t('offline'), !shown.length && t('empty')].filter(Boolean).join(' '));
+        put('cute-notice', shown.length ? '' : t('empty'));
     }
 
     const originalPrivacy = document.querySelector('[data-i18n="priv_body"]')?.innerHTML;
@@ -321,7 +319,7 @@
         $('order-form').hidden = row.status !== 'live' || adminPreview;
         // Preview the form in sample mode without sending or retaining contact details.
         const reason = row.status !== 'live' ? 'coming_order' :
-            dataState.db ? '' : dataState.offline ? 'offline_order' : 'sample_order';
+            dataState.db ? '' : 'sample_order';
         put('order-availability', t(reason));
         renderOrderStatus();
     }
@@ -342,7 +340,7 @@
         }
 
         detail.hidden = false;
-        put('detail-state', adminPreview ? t('preview_private') : dataState.offline ? t('offline') : '');
+        put('detail-state', adminPreview ? t('preview_private') : '');
         const badge = badgeFor(row);
         put('detail-badge', badge);
         $('detail-badge').hidden = !badge;

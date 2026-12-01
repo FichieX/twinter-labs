@@ -61,7 +61,7 @@
     function sortQuery(db, table, admin = false) {
         const query = db.from(table).select('*').order('sort').order('id');
         if (admin) return query;
-        return table === 'templates' ? query.neq('status', 'hidden') : query.eq('visible', true);
+        return table === 'templates' ? query.eq('status', 'live') : query.eq('visible', true);
     }
 
     async function readCatalog(db, admin = false) {
@@ -81,17 +81,13 @@
                 return response.json();
             });
         }
-        return fallbackData;
+        const data = await fallbackData;
+        return { ...data, templates: data.templates.filter(row => row.status === 'live') };
     }
 
     async function publicCatalog() {
-        try {
-            const db = await client();
-            if (db) return { data: await readCatalog(db), db };
-        } catch {
-            return { data: await fallback(), db: null, offline: true };
-        }
-        return { data: await fallback(), db: null };
+        const db = await client();
+        return db ? { data: await readCatalog(db), db } : { data: await fallback(), db: null };
     }
 
     function url(value, external = false) {
