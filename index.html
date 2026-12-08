@@ -29,50 +29,61 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="tw-config.js?v=20261119"></script>
-    <link rel="stylesheet" href="theme.css?v=20261119">
+    <script src="tw-config.js?v=20261208"></script>
+    <link rel="stylesheet" href="theme.css?v=20261208">
     <link rel="stylesheet" href="cute.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
     <script src="supabase-config.js" defer></script>
     <script src="cute-data.js" defer></script>
     <script src="cute-public.js" defer></script>
-    <script src="consent.js?v=20261119" charset="utf-8" defer></script>
+    <script src="consent.js?v=20261208" charset="utf-8" defer></script>
 </head>
 <body class="bg-paper text-ink2 antialiased">
 
-    <nav class="sticky top-0 z-40 bg-card border-b border-line">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-2 focus:text-mint-deep" data-i18n="skip_link">跳到主要內容</a>
+    <header class="tl-header" id="siteHeader">
         <div class="tl-container tl-nav">
-            <a href="#" class="tl-brand">
-                <img src="images/logo.svg" alt="" width="38" height="38" class="rounded-lg">
+            <a href="#" class="tl-brand" aria-label="Twinter Labs">
+                <img src="images/logo.svg" alt="" width="34" height="34" class="rounded-lg">
                 <span>Twinter Labs</span>
             </a>
-            <button type="button" id="langToggleBtn" onclick="toggleLanguage()" class="tl-button tl-outline">
-                <span id="langToggleText">EN</span>
-            </button>
-            <div class="tl-nav-links">
+            <nav class="tl-nav-links" id="primaryNav" aria-label="Main">
                 <a href="#apps" data-i18n="nav_apps">App 實拍</a>
                 <a href="#services" data-i18n="nav_services">服務</a>
                 <a href="#cute" data-i18n="nav_cute">客製網站</a>
                 <a href="#portfolio" data-i18n="nav_portfolio">作品</a>
-                <a href="#quick-request" data-i18n="nav_request">詢價</a>
+                <a href="#founders" data-i18n="nav_team">團隊</a>
+                <a href="#process" data-i18n="nav_how">合作流程</a>
                 <a href="#updates" id="navUpdates" data-i18n="nav_updates">動態</a>
-            </div>
-        </div>
-    </nav>
-
-    <header class="bg-mint text-white tl-hero">
-        <div class="tl-container">
-            <h1 class="text-white" data-i18n="hero_title">幫小店做<span class="tl-hero-accent">網站</span>和 App</h1>
-            <p data-i18n="hero_desc">淡水在地團隊，製作網站、App 與後台系統，從規劃到上線都由我們直接對接。</p>
-            <div class="tl-actions">
-                <a href="#quick-request" class="tl-button bg-card text-mint-deep hover:bg-mauve-soft" data-i18n="hero_btn_primary">詢價</a>
-                <a href="https://line.me/R/ti/p/%40618otvgv" target="_blank" rel="noopener" class="tl-button border border-white text-white hover:bg-mint-deep" data-i18n="hero_btn_line">用 LINE 聊</a>
+                <a href="#quick-request" class="tl-nav-links-cta" data-i18n="nav_request">詢價</a>
+            </nav>
+            <div class="tl-nav-tools">
+                <button type="button" id="langToggleBtn" onclick="toggleLanguage()" class="tl-button tl-outline tl-lang" aria-label="Switch language / 切換語言">
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i><span id="langToggleText">EN</span>
+                </button>
+                <a href="#quick-request" class="tl-button tl-primary tl-nav-cta" data-i18n="nav_request">詢價</a>
+                <button type="button" id="menuBtn" class="tl-menu-btn" aria-controls="primaryNav" aria-expanded="false" aria-label="Menu">
+                    <span class="tl-menu-icon" aria-hidden="true"></span>
+                </button>
             </div>
         </div>
     </header>
 
-    <section id="apps" class="tl-section bg-sea-soft">
+    <main id="main">
+
+    <section class="tl-hero">
+        <div class="tl-container">
+            <h1 class="text-white" data-i18n="hero_title">幫小店做<span class="tl-hero-accent">網站</span>和 App</h1>
+            <p data-i18n="hero_desc">淡水在地團隊，製作網站、App 與後台系統，從規劃到上線都由我們直接對接。</p>
+            <div class="tl-actions">
+                <a href="#quick-request" class="tl-button bg-card text-mint-deep hover:bg-mint-soft" data-i18n="hero_btn_primary">詢價</a>
+                <a href="https://line.me/R/ti/p/%40618otvgv" target="_blank" rel="noopener" class="tl-button border border-white/40 text-white hover:bg-white/10" data-i18n="hero_btn_line">用 LINE 聊</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="apps" class="tl-section bg-card">
         <div class="tl-container">
             <div class="tl-app">
                 <div class="tl-app-copy">
@@ -82,7 +93,8 @@
                 </div>
                 <video id="appDemoVideo" data-default-src="videos/spirit-feeder-demo.mp4" controls autoplay muted loop playsinline class="tl-video"></video>
                 <div class="tl-app-action">
-                    <a href="#quick-request" onclick="selectService('Mobile Application (React Native / Expo)')" class="tl-button tl-primary" data-i18n="app_cta">聊聊你的 App</a>
+                    <a href="https://spirit-feeder.netlify.app" target="_blank" rel="noopener" class="tl-button tl-primary"><span data-i18n="app_waitlist">加入候補名單</span><i class="fa-solid fa-arrow-up-right-from-square text-sm" aria-hidden="true"></i></a>
+                    <a href="#quick-request" onclick="selectService('Mobile Application (React Native / Expo)')" class="tl-button tl-outline" data-i18n="app_cta">聊聊你的 App</a>
                 </div>
             </div>
 
@@ -245,7 +257,7 @@
         </div>
     </section>
 
-    <section id="founders" class="py-14 sm:py-20 px-5 border-t border-line bg-sea-soft">
+    <section id="founders" class="tl-section bg-paper">
         <div class="tl-container">
             <div class="mb-8 sm:mb-12">
 
@@ -361,7 +373,7 @@
         </div>
     </section>
 
-    <section id="updates" class="tl-section bg-paper">
+    <section id="updates" class="tl-section bg-card">
         <div class="tl-container">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
                 <h2 class="tl-heading" data-i18n="upd_title">最近動態</h2>
@@ -371,7 +383,7 @@
         </div>
     </section>
 
-    <section id="quick-request" class="py-14 sm:py-20 border-t border-line bg-paper">
+    <section id="quick-request" class="tl-section border-t border-line bg-paper">
         <div class="tl-container max-w-3xl">
             <div class="space-y-3 mb-8">
                 <h2 class="tl-heading" data-i18n="form_title">聊聊你的需求</h2>
@@ -472,12 +484,22 @@
         </div>
     </section>
 
+    </main>
+
     <footer id="contact" class="tl-section bg-ink text-white">
         <div class="tl-container tl-footer">
             <div>
                 <p class="font-bold text-xl">Twinter Labs</p>
-                <p class="text-sea-soft" data-i18n="ft_about">淡江資工的兩人工作室。</p>
+                <p class="tl-footer-muted" data-i18n="ft_about">淡江資工的兩人工作室。</p>
             </div>
+            <nav class="tl-footer-nav" aria-label="Footer">
+                <a href="#services" data-i18n="nav_services">服務</a>
+                <a href="#portfolio" data-i18n="nav_portfolio">作品</a>
+                <a href="#founders" data-i18n="nav_team">團隊</a>
+                <a href="#process" data-i18n="nav_how">合作流程</a>
+                <a href="posts.html" data-i18n="nav_updates">動態</a>
+                <a href="#quick-request" data-i18n="nav_request">詢價</a>
+            </nav>
             <div class="tl-footer-links">
                 <a href="mailto:Twinterlabs@gmail.com">Twinterlabs@gmail.com</a>
                 <a href="https://line.me/R/ti/p/%40618otvgv" target="_blank" rel="noopener">LINE</a>
@@ -485,12 +507,13 @@
                 <button type="button" data-privacy-open data-i18n="footer_privacy">隱私權聲明</button>
                 <button type="button" onclick="window.tlConsent && tlConsent.open()" data-i18n="cookie_settings">Cookie 設定</button>
             </div>
-            <p class="text-sm text-sea-soft">© 2026 Twinter Labs</p>
+            <p class="text-sm tl-footer-muted">© 2026 Twinter Labs</p>
         </div>
     </footer>
 
     <script src="posts.js"></script>
     <script src="site.js"></script>
+    <script src="nav.js?v=20261208"></script>
 
     <!-- Bilingual Dictionary, Language Switcher, URL Query Pre-select & Frictionless Native Form Handler -->
     <script>
@@ -511,6 +534,10 @@
                 nav_apps: "App 實拍",
                 nav_process: "",
                 nav_request: "詢價",
+                nav_team: "團隊",
+                nav_how: "合作流程",
+                skip_link: "跳到主要內容",
+                app_waitlist: "加入候補名單",
                 nav_cta: "",
                 nav_updates: "動態",
                 tech_db: "",
@@ -738,7 +765,11 @@
                 nav_portfolio: "Work",
                 nav_apps: "Our app",
                 nav_process: "How it works",
-                nav_request: "Contact",
+                nav_request: "Get a quote",
+                nav_team: "Team",
+                nav_how: "How it works",
+                skip_link: "Skip to content",
+                app_waitlist: "Join the waitlist",
                 nav_cta: "Get a free quote",
                 nav_updates: "Updates",
                 tech_db: "Cloud database",
