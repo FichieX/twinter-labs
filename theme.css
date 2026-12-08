@@ -179,7 +179,9 @@ section[id], footer[id] { scroll-margin-top: calc(var(--header-h) + .75rem); }
 .tl-footer-nav a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(255,255,255,.85); font-weight: 600; }
 .tl-footer-nav a:hover { color: #fff; text-decoration: underline; }
 .tl-footer-muted { color: rgba(255,255,255,.65); }
-.tl-waitlist-note { margin-top: .6rem; font-size: .875rem; color: var(--muted); }
+.tl-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.tl-chips li { padding: .35rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: .875rem; font-weight: 600; }
+.tl-waitlist-note { flex-basis: 100%; margin-top: .1rem; font-size: .875rem; color: var(--muted); }
 #privacy-modal[role="dialog"]:not(.hidden) { display: flex; }
 
 @media (min-width: 40rem) {

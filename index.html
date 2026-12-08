@@ -30,7 +30,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="tw-config.js?v=20261208"></script>
-    <link rel="stylesheet" href="theme.css?v=20261208">
+    <link rel="stylesheet" href="theme.css?v=20261208b">
     <link rel="stylesheet" href="cute.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
@@ -87,14 +87,20 @@
         <div class="tl-container">
             <div class="tl-app">
                 <div class="tl-app-copy">
-                    <p class="tl-kicker" data-i18n="app_badge">手機實拍</p>
+                    <p class="tl-kicker normal-case" data-i18n="app_kicker">即將登上 iOS</p>
                     <h2 class="tl-heading" data-i18n="app_name">Spirit Feeder</h2>
-                    <p class="tl-intro" data-i18n="app_intro">每天讀一點，餵飽你的遊戲夥伴。</p>
+                    <p class="tl-intro" data-i18n="app_intro">為門徒小組打造的基督徒社群 App。讀經、禱告、用 AI 記錄每週心得，你的小驢夥伴也會跟著長大。</p>
+                    <ul class="tl-chips">
+                        <li data-i18n="app_f1">每日讀經</li>
+                        <li data-i18n="app_f2">小組禱告</li>
+                        <li data-i18n="app_f3">AI 週記</li>
+                    </ul>
                 </div>
                 <video id="appDemoVideo" data-default-src="videos/spirit-feeder-demo.mp4" controls autoplay muted loop playsinline class="tl-video"></video>
                 <div class="tl-app-action">
                     <a href="https://spirit-feeder.netlify.app" target="_blank" rel="noopener" class="tl-button tl-primary"><span data-i18n="app_waitlist">加入候補名單</span><i class="fa-solid fa-arrow-up-right-from-square text-sm" aria-hidden="true"></i></a>
                     <a href="#quick-request" onclick="selectService('Mobile Application (React Native / Expo)')" class="tl-button tl-outline" data-i18n="app_cta">聊聊你的 App</a>
+                    <p class="tl-waitlist-note" data-i18n="app_waitlist_note">App Store 上架時，第一個通知你。</p>
                 </div>
             </div>
 
@@ -663,7 +669,12 @@
                 cb_f2: "加退選倒數",
                 cb_f3: "問問小熊",
                 app_badge: "手機實拍",
-                app_intro: "每天讀一點，餵飽你的遊戲夥伴。",
+                app_intro: "為門徒小組打造的基督徒社群 App。讀經、禱告、用 AI 記錄每週心得，你的小驢夥伴也會跟著長大。",
+                app_kicker: "即將登上 iOS",
+                app_f1: "每日讀經",
+                app_f2: "小組禱告",
+                app_f3: "AI 週記",
+                app_waitlist_note: "App Store 上架時，第一個通知你。",
                 app_sub: "",
                 app_quote: "",
                 app_desc: "",
@@ -895,7 +906,12 @@
                 c2_t4: "Live site",
                 launch_site: "Visit site",
                 app_badge: "Our own game",
-                app_intro: "We built Spirit Feeder for iOS and Android. Read to earn food and raise a companion.",
+                app_intro: "A Christian community app for your discipleship squad. Read, pray and log your week with AI, and watch your donkey companion grow.",
+                app_kicker: "Coming soon to iOS",
+                app_f1: "Daily Bible reading",
+                app_f2: "Squad prayer",
+                app_f3: "AI weekly logs",
+                app_waitlist_note: "Be first to know when it launches on the App Store.",
                 app_sub: "Gameplay demo",
                 app_quote: "Watch it in action",
                 app_desc: "See what daily reading earns your companion.",
